@@ -1,6 +1,6 @@
 {
-  "versionCode": 302,
-  "versionName": "1.11.82",
-  "apkUrl": "https://github.com/gitgitmiko/app_webunime/releases/download/v1.11.82/WEBUNIME-TV-v1.11.82.apk",
-  "changelog": "Perbaikan: server P2P bisa diputar lagi di TV, server Cast tidak lagi muncul 'penyematan diblokir'."
+  "versionCode": 303,
+  "versionName": "1.11.83",
+  "apkUrl": "https://github.com/gitgitmiko/app_webunime/releases/download/v1.11.83/WEBUNIME-TV-v1.11.83.apk",
+  "changelog": "Perbaikan: popup 'Lanjutkan Menonton?' di server P2P dan Hydrax kini otomatis lanjut dari posisi terakhir."
 }
