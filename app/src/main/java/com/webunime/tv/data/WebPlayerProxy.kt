@@ -938,6 +938,10 @@ ${wrapperIframeBridgeJs()}
   document.addEventListener("DOMContentLoaded", stripOuterAd);
   setTimeout(stripOuterAd, 500);
 
+  // Popup "Lanjutkan menonton?" (P2P #resume_yes, Hydrax .jwpl-notify-custom-continue)
+  // tidak bisa difokus remote → klik Lanjutkan otomatis.
+  (function autoResume(){ var n=0; var iv=setInterval(function(){ n++; try{ var b=document.querySelector("#resume_yes,.jwpl-notify-custom-continue"); if(b){ b.click(); clearInterval(iv); } }catch(e){} if(n>120) clearInterval(iv); }, 500); })();
+
   (function blockPopups(){
     var fakeWin={closed:false,close:function(){this.closed=true;},focus:function(){},blur:function(){},opener:null,location:{href:"about:blank",replace:function(){},assign:function(){}},document:{write:function(){},close:function(){}},postMessage:function(){}};
     function fakeOpen(){ try{fakeWin.closed=false;}catch(e){} setTimeout(function(){try{fakeWin.closed=true;}catch(e){}},1200); return fakeWin; }
