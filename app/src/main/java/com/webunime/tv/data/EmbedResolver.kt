@@ -150,7 +150,7 @@ object EmbedResolver {
         return host.contains("turbo") ||
             host.contains("emturbovid") ||
             host.contains("turbovid") ||
-            host.contains("gn1r5n") ||
+            WebPlayerProxy.isCastHost(host) ||
             host.contains("abyss") ||
             host.contains("short.icu") ||
             host.contains("iamcdn") ||

@@ -2703,7 +2703,7 @@ class PlayerActivity : AppCompatActivity() {
                   var b=document.getElementById('player-button');
                   if(b){ try{b.focus();}catch(e){} b.click(); return true; }
                   var el=document.querySelector(
-                    '#player-button-container,#player-button,.player-button,[class*="dot-pulse"]'
+                    '#player-button-container,#player-button,.player-button,.custom-play-btn,[class*="dot-pulse"]'
                   );
                   if(el){
                     var t=el.closest('#player-button-container')||el;
@@ -2718,7 +2718,8 @@ class PlayerActivity : AppCompatActivity() {
                 // Sudah start: jangan paksa play lagi (biar pause user tidak di-override)
                 if(window.__wuP2pStarted) return true;
                 if(document.getElementById('player-button-container') ||
-                   document.getElementById('player-button')){
+                   document.getElementById('player-button') ||
+                   document.querySelector('.custom-play-btn')){
                   return clickPoster();
                 }
                 try{ clickPoster(); }catch(e){}
@@ -2767,6 +2768,7 @@ class PlayerActivity : AppCompatActivity() {
                 // Poster/overlay masih ada → boot play. Sudah di JWPlayer → toggle pause/play saja.
                 if(document.getElementById('player-button-container') ||
                    document.getElementById('player-button') ||
+                   document.querySelector('.custom-play-btn') ||
                    document.getElementById('overlay')){
                   tryPlay();
                   return;

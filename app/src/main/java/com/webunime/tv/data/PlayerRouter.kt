@@ -57,7 +57,7 @@ object PlayerRouter {
                     u.contains("/iframe3/hydrax")
             "cast" ->
                 s.contains("cast") || l.contains("cast") ||
-                    u.contains("gn1r5n") || u.contains("/iframe/cast") ||
+                    WebPlayerProxy.isCastHost(u) || u.contains("/iframe/cast") ||
                     u.contains("/iframe3/cast")
             else -> s.contains(key) || l.contains(key) || u.contains(key)
         }
@@ -144,7 +144,7 @@ object PlayerRouter {
     fun isDirectMedia(url: String): Boolean {
         val u = url.lowercase()
         if (EmbedResolver.isWrapperEmbed(url) ||
-            u.contains("abyssplayer") || u.contains("gn1r5n") ||
+            u.contains("abyssplayer") || WebPlayerProxy.isCastHost(u) ||
             u.contains("turbo") || u.contains("emturbovid") || u.contains("blogger.com") ||
             u.contains("mega.nz") || u.contains("filedon.co/embed") ||
             u.contains("api.wibufile.com/embed") || u.contains("login.wibufile.com") ||

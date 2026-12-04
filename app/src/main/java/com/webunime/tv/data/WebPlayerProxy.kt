@@ -45,7 +45,7 @@ object WebPlayerProxy {
 
     /** Host player / CDN yang kita kelola (spoof header + sanitasi HTML). */
     private val managedHost = Regex(
-        "(playeriframe|videonode|turbovid|emturbo|turboviplay|turbosplayer|gn1r5n|hownetwork|" +
+        "(playeriframe|videonode|turbovid|emturbo|turboviplay|turbosplayer|gn1r5n|mfw09|hownetwork|" +
             "abyss|iamcdn|short\\.icu|abysscdn|morphify|tiktokcdn|sptvp|" +
             "playcdn|p2pplay|" +
             "googleusercontent|storage\\.googleapis\\.com|img-place)",
@@ -61,6 +61,9 @@ object WebPlayerProxy {
             "admaven|mgcash|monetag|hyperss|tsyndicate)",
         RegexOption.IGNORE_CASE
     )
+
+    /** Cast (Byse) ganti-ganti domain: gn1r5n.org → mfw09.org. */
+    fun isCastHost(host: String): Boolean = host.contains("gn1r5n") || host.contains("mfw09")
 
     fun isAdRequest(url: String): Boolean = adHost.containsMatchIn(url)
     fun isManaged(url: String): Boolean = managedHost.containsMatchIn(url)
@@ -291,7 +294,7 @@ ${wrapperIframeBridgeJs()}
     private fun pickReferer(host: String): String = when {
         host.contains("playeriframe") || host.contains("videonode") ->
             "https://tv12.lk21official.cc/"
-        host.contains("gn1r5n") -> "https://gn1r5n.org/"
+        isCastHost(host) -> "https://$host/"
         host.contains("hownetwork") -> "https://playeriframe.sbs/"
         host.contains("abyss") || host.contains("iamcdn") || host.contains("short.icu") ->
             "https://abyssplayer.com/"
@@ -317,8 +320,8 @@ ${wrapperIframeBridgeJs()}
         request?.requestHeaders?.get("Range")?.let { headers["Range"] = it }
 
         // Cast (gn1r5n): validasi embed lewat X-Embed-* (bukan Origin browser)
-        if (host.contains("gn1r5n")) {
-            headers["Origin"] = "https://gn1r5n.org"
+        if (isCastHost(host)) {
+            headers["Origin"] = "https://$host"
             headers["Referer"] = "https://playeriframe.sbs/"
             headers["X-Embed-Origin"] = "playeriframe.sbs"
             headers["X-Embed-Referer"] = "https://playeriframe.sbs/"
@@ -591,7 +594,7 @@ ${wrapperIframeBridgeJs()}
     private fun clientShim(url: String): String {
         val host = hostOf(url)
         val isAbyss = host.contains("abyss") || host.contains("iamcdn") || host.contains("short.icu")
-        val isCast = host.contains("gn1r5n")
+        val isCast = isCastHost(host)
         val isTurbo = host.contains("turbo")
         val isP2p = host.contains("playcdn") || host.contains("p2pplay")
 
@@ -1087,7 +1090,7 @@ ${wrapperIframeBridgeJs()}
     }
     function p2pFocusPlay(){
       try{
-        var sels=[".jw-icon-display",".jw-display-icon-display",".jw-display-icon-container",
+        var sels=[".custom-play-btn",".jw-icon-display",".jw-display-icon-display",".jw-display-icon-container",
           ".jw-icon-playback","[aria-label='Play']","[aria-label*='Play' i]",
           "#player-button-container","#player-button",".player-button"];
         for(var i=0;i<sels.length;i++){
