@@ -1,6 +1,6 @@
 {
-  "versionCode": 301,
-  "versionName": "1.11.81",
-  "apkUrl": "https://github.com/gitgitmiko/app_webunime/releases/download/v1.11.81/WEBUNIME-TV-v1.11.81.apk",
-  "changelog": "Tampilan baru yang lebih modern. Perbaikan: fokus awal Pengaturan di Akun, tombol tidak terpotong saat dipilih, header menampilkan nama akun yang login."
+  "versionCode": 302,
+  "versionName": "1.11.82",
+  "apkUrl": "https://github.com/gitgitmiko/app_webunime/releases/download/v1.11.82/WEBUNIME-TV-v1.11.82.apk",
+  "changelog": "Perbaikan: server P2P bisa diputar lagi di TV, server Cast tidak lagi muncul 'penyematan diblokir'."
 }
