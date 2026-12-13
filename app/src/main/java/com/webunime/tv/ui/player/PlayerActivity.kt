@@ -129,7 +129,8 @@ class PlayerActivity : AppCompatActivity() {
     private var subtitleHintShown = false
 
     private val hideHandler = Handler(Looper.getMainLooper())
-    private val hideTitleRunnable = Runnable { titleBar.visibility = View.GONE }
+    // Saat pause judul tetap tampil; auto-hide hanya ketika sedang play.
+    private val hideTitleRunnable = Runnable { if (!isUserPaused()) titleBar.visibility = View.GONE }
     private val qualityTimeoutRunnable = Runnable {
         if (!qualityDialogShown) {
             Toast.makeText(this, "Kualitas tidak tersedia untuk server ini", Toast.LENGTH_SHORT).show()
@@ -845,7 +846,8 @@ class PlayerActivity : AppCompatActivity() {
                 val p = exoPlayer
                 // Hanya tampilkan HUD saat user pause — jangan saat buffering (sering di Wibufile).
                 val userPaused = p != null && !p.playWhenReady
-                setTitleBarVisible(userPaused)
+                if (userPaused) setTitleBarVisible(true)
+                else if (titleBar.visibility == View.VISIBLE) showTitleThenAutoHide()
                 if (userPaused) {
                     hideHandler.removeCallbacks(exoBufferHudRunnable)
                     hideHandler.post(exoBufferHudRunnable)
@@ -962,6 +964,10 @@ class PlayerActivity : AppCompatActivity() {
         }
     }
 
+    private fun isUserPaused(): Boolean =
+        if (playerView.visibility == View.VISIBLE) exoPlayer?.playWhenReady == false
+        else webVideoActive && !webPlaying
+
     private fun showTitleThenAutoHide() {
         runOnUiThread {
             titleBar.visibility = View.VISIBLE
@@ -975,7 +981,10 @@ class PlayerActivity : AppCompatActivity() {
         fun onPlay() {
             webPlaying = true
             runOnUiThread {
+                hideHandler.removeCallbacks(showPauseHudRunnable)
                 markWebPlaybackActive()
+                // Resume dari pause: judul hilang beberapa detik kemudian.
+                if (titleBar.visibility == View.VISIBLE) showTitleThenAutoHide()
                 party?.onHostPlaybackEvent()
             }
         }
