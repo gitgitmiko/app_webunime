@@ -1,6 +1,6 @@
 {
-  "versionCode": 303,
-  "versionName": "1.11.83",
-  "apkUrl": "https://github.com/gitgitmiko/app_webunime/releases/download/v1.11.83/WEBUNIME-TV-v1.11.83.apk",
-  "changelog": "Perbaikan: popup 'Lanjutkan Menonton?' di server P2P dan Hydrax kini otomatis lanjut dari posisi terakhir."
+  "versionCode": 304,
+  "versionName": "1.11.84",
+  "apkUrl": "https://github.com/gitgitmiko/app_webunime/releases/download/v1.11.84/WEBUNIME-TV-v1.11.84.apk",
+  "changelog": "Perbaikan: judul di pojok kiri atas kini hilang beberapa detik setelah video diputar, dan muncul saat di-pause."
 }
