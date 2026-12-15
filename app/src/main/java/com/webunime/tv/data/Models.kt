@@ -144,6 +144,8 @@ data class CatalogItem(
         if (type == "anime-movie" || cat == "anime-movies") return "anime-movies"
         // Marvel = subset film LK21; detail/player tetap di koleksi movies.
         if (cat == "marvel") return "movies"
+        // Bstation = subset film Indonesia (slug sama); detail/player dari koleksi indonesia.
+        if (cat == "bstation") return "indonesia"
         if (cat in PARENT_COLLECTIONS) return cat
         return "movies"
     }
@@ -361,6 +363,7 @@ data class CatalogSnapshot(
     val seriesLatest: List<CatalogItem> = emptyList(),
     val horror: List<CatalogItem> = emptyList(),
     val marvel: List<CatalogItem> = emptyList(),
+    val bstation: List<CatalogItem> = emptyList(),
     val indonesia: List<CatalogItem> = emptyList(),
     val anime: List<CatalogItem> = emptyList(),
     val animeMovies: List<CatalogItem> = emptyList(),

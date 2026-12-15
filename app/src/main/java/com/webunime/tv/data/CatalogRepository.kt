@@ -100,6 +100,7 @@ class CatalogRepository(
             snapshot.indonesia.isNotEmpty() ||
             snapshot.horror.isNotEmpty() ||
             snapshot.marvel.isNotEmpty() ||
+            snapshot.bstation.isNotEmpty() ||
             snapshot.series.isNotEmpty() ||
             snapshot.seriesLatest.isNotEmpty() ||
             snapshot.anime.isNotEmpty() ||
@@ -232,6 +233,7 @@ class CatalogRepository(
             CatalogSection.INDONESIA -> snapshot.copy(indonesia = list)
             CatalogSection.HORROR -> snapshot.copy(horror = list)
             CatalogSection.MARVEL -> snapshot.copy(marvel = list)
+            CatalogSection.BSTATION -> snapshot.copy(bstation = list)
             CatalogSection.SERIES_LATEST -> snapshot.copy(seriesLatest = list)
             CatalogSection.SERIES -> snapshot.copy(series = list)
             CatalogSection.ANIME_LATEST -> snapshot.copy(animeLatest = list)
@@ -1290,6 +1292,7 @@ class CatalogRepository(
             CatalogSection.INDONESIA -> snapshot.indonesia
             CatalogSection.HORROR -> snapshot.horror
             CatalogSection.MARVEL -> snapshot.marvel
+            CatalogSection.BSTATION -> snapshot.bstation
             CatalogSection.SERIES_LATEST -> snapshot.seriesLatest
             CatalogSection.SERIES -> snapshot.series
             CatalogSection.ANIME_LATEST -> snapshot.animeLatest
@@ -1345,6 +1348,7 @@ class CatalogRepository(
             "series-latest.json",
             "horror.json",
             "marvel.json",
+            "bstation.json",
             "indonesia.json",
             "anime-movies.json",
             "anime-latest.json",
