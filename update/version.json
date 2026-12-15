@@ -1,6 +1,6 @@
 {
-  "versionCode": 304,
-  "versionName": "1.11.84",
-  "apkUrl": "https://github.com/gitgitmiko/app_webunime/releases/download/v1.11.84/WEBUNIME-TV-v1.11.84.apk",
-  "changelog": "Perbaikan: judul di pojok kiri atas kini hilang beberapa detik setelah video diputar, dan muncul saat di-pause."
+  "versionCode": 305,
+  "versionName": "1.11.85",
+  "apkUrl": "https://github.com/gitgitmiko/app_webunime/releases/download/v1.11.85/WEBUNIME-TV-v1.11.85.apk",
+  "changelog": "Baru: baris Film Indonesia Bstation. Film dari Bilibili.tv kini diputar layar penuh tanpa tampilan situs Bstation."
 }
