@@ -8,8 +8,6 @@ enum class CatalogSection(val fileName: String, val apiName: String) {
     INDONESIA("indonesia.json", "indonesia"),
     HORROR("horror.json", "horror"),
     MARVEL("marvel.json", "marvel"),
-    /** Film Indonesia dengan server Bstation (subset indonesia.json). */
-    BSTATION("bstation.json", "bstation"),
     SERIES_LATEST("series-latest.json", "series-latest"),
     /** File penuh — browse parse ringan (tanpa episodes); detail di-hydrate on-demand. */
     SERIES("series.json", "series"),

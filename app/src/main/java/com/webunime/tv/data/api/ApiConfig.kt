@@ -13,7 +13,6 @@ object ApiConfig {
             c == "anime-latest" -> "anime"
             c == "series-latest" -> "series"
             c == "marvel" -> "movies"
-            c == "bstation" -> "indonesia"
             c in ITEM_COLLECTIONS -> c
             else -> "movies"
         }
@@ -24,7 +23,6 @@ object ApiConfig {
         "series",
         "horror",
         "marvel",
-        "bstation",
         "indonesia",
         "anime",
         "anime-movies",

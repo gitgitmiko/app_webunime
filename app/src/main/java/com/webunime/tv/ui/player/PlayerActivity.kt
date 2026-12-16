@@ -37,7 +37,6 @@ import androidx.media3.ui.PlayerView
 import com.webunime.tv.R
 import com.webunime.tv.WebunimeApp
 import com.webunime.tv.data.AniSkipClient
-import com.webunime.tv.data.BstationPage
 import com.webunime.tv.data.CatalogItem
 import com.webunime.tv.data.EmbedResolver
 import com.webunime.tv.data.Episode
@@ -1147,8 +1146,6 @@ class PlayerActivity : AppCompatActivity() {
 
             override fun onPageStarted(view: WebView?, pageUrl: String?, favicon: Bitmap?) {
                 val u = pageUrl.orEmpty()
-                // Bstation: sembunyikan halaman selain player sedini mungkin (diulang di onPageFinished).
-                if (BstationPage.isBstation(u)) view?.evaluateJavascript(BstationPage.ONLY_PLAYER_JS, null)
                 if (EmbedResolver.isBlockedNavigation(u) && !webVideoActive) {
                     view?.stopLoading()
                     tryFailover("blocked")
@@ -1156,7 +1153,6 @@ class PlayerActivity : AppCompatActivity() {
             }
 
             override fun onPageFinished(view: WebView?, pageUrl: String?) {
-                if (BstationPage.isBstation(pageUrl)) view?.evaluateJavascript(BstationPage.ONLY_PLAYER_JS, null)
                 if (clearWebHistoryOnFinish) {
                     clearWebHistoryOnFinish = false
                     view?.clearHistory()
