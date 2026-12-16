@@ -1448,8 +1448,6 @@ class PlayerActivity : AppCompatActivity() {
     private fun handleNav(view: WebView, next: String): Boolean {
         if (next.isBlank() || next.startsWith("about:")) return false
         if (WebPlayerProxy.isAdRequest(next)) return true
-        // Bstation: popup "unduh aplikasi" mengarah ke Google Play → tetap di bilibili.tv.
-        if (BstationPage.isBstation(view.url) && !BstationPage.isBstation(next)) return true
         if (EmbedResolver.isBlockedNavigation(next)) {
             Toast.makeText(this, "Link situs sumber diblokir", Toast.LENGTH_SHORT).show()
             return true
