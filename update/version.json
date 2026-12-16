@@ -1,6 +1,6 @@
 {
-  "versionCode": 306,
-  "versionName": "1.11.86",
-  "apkUrl": "https://github.com/gitgitmiko/app_webunime/releases/download/v1.11.86/WEBUNIME-TV-v1.11.86.apk",
-  "changelog": "Perbaikan: film dari Bstation tidak lagi berpindah ke halaman error atau Play Store saat diputar."
+  "versionCode": 307,
+  "versionName": "1.11.87",
+  "apkUrl": "https://github.com/gitgitmiko/app_webunime/releases/download/v1.11.87/WEBUNIME-TV-v1.11.87.apk",
+  "changelog": "Baris Film Indonesia Bstation dihapus."
 }
