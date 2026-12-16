@@ -20,8 +20,8 @@ android {
         applicationId = "com.webunime.tv"
         minSdk = 21
         targetSdk = 34
-        versionCode = 306
-        versionName = "1.11.86"
+        versionCode = 307
+        versionName = "1.11.87"
 
         // Proxy Vercel (PAT GitHub hanya di server). Key bukan token GitHub.
         buildConfigField(
